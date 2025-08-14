@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Desk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Quick Desk</h1>
+    <form id="signup-form">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <h2>Create Task</h2>
+    <form id="task-form">
+      <input type="text" id="title" placeholder="Task Title" required>
+      <textarea id="description" placeholder="Description"></textarea>
+      <input type="text" id="assigned_to" placeholder="Assign to">
+      <button type="submit">Add Task</button>
+    </form>
+
+    <h2>All Tasks</h2>
+    <div id="task-list"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

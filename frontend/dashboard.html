@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickDesk | Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <header class="bg-white shadow p-4 flex justify-between items-center">
+    <h1 class="text-xl font-semibold text-blue-700">QuickDesk Dashboard</h1>
+    <a href="/logout" class="text-sm text-gray-600 hover:underline">Logout</a>
+  </header>
+
+  <main class="p-6">
+    <h2 class="text-2xl font-bold mb-4">Welcome, {{ user_name }}</h2>
+
+    <section class="mb-6">
+      <h3 class="text-lg font-semibold mb-2">Create Task</h3>
+      <form action="/create-task" method="POST" class="grid grid-cols-1 gap-4 max-w-xl">
+        <input type="text" name="title" placeholder="Task Title" class="p-2 border border-gray-300 rounded" required />
+        <textarea name="description" rows="3" placeholder="Task Description" class="p-2 border border-gray-300 rounded"></textarea>
+        <input type="email" name="assignee" placeholder="Assign to (email)" class="p-2 border border-gray-300 rounded" required />
+        <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700">Create</button>
+      </form>
+    </section>
+
+    <section>
+      <h3 class="text-lg font-semibold mb-2">Your Tasks</h3>
+      <div class="grid gap-4">
+        {% for task in tasks %}
+          <div class="p-4 border border-gray-200 rounded bg-white shadow-sm">
+            <h4 class="font-bold text-gray-800">{{ task.title }}</h4>
+            <p class="text-gray-600">{{ task.description }}</p>
+            <p class="text-xs text-gray-500">Assigned by: {{ task.creator }}</p>
+          </div>
+        {% else %}
+          <p class="text-gray-500">No tasks assigned.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+</body>
+</html>
